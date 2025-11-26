@@ -2,15 +2,14 @@ use clap::Parser;
 
 #[derive(Debug, Parser)]
 #[command(author, version, about)]
-/// Rust version of `echo`
 struct Args {
-    /// Input text
+    // Input text
     #[arg(required(true))]
     text: Vec<String>,
 
-    /// Do not print newline
+    // Do not print newline
     #[arg(short('n'))]
-    omit_newline: bool,
+    omit_line: bool,
 }
 
 fn main() {
@@ -18,6 +17,6 @@ fn main() {
     print!(
         "{}{}",
         args.text.join(" "),
-        if args.omit_newline { "" } else { "\n" }
-    );
+        if args.omit_line { "" } else { "\n" }
+    )
 }
